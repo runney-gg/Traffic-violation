@@ -1,0 +1,5 @@
+plate_id,candidate_text,frames_seen,frames_read,agreeing_frames,agreement_displayed,mean_ocr_confidence,status
+1,UK07BS4542,25,23,14,0.609,0.985,review
+2,DL9CW6601,61,35,6,0.171,0.940,review
+3,LAW747,13,11,3,0.273,0.607,review
+5,07BS4542,3,3,1,0.333,0.999,review

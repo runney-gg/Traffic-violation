@@ -1,0 +1,51 @@
+{
+  "purpose": "Unlabelled development smoke checks, not precision/recall measurements",
+  "helmet_default": 1920,
+  "repeat_rows_identical": true,
+  "native_uncertainty_sequence": {
+    "head_track_id": 1,
+    "frames_seen": 9,
+    "helmet_frames": 0,
+    "no_helmet_frames": 3,
+    "ambiguous_frames": 6,
+    "linked_no_helmet_frames": 3,
+    "agreement": 0.3333,
+    "status": "review",
+    "candidate_violation": false,
+    "first_frame": 0,
+    "last_frame": 8
+  },
+  "first": {
+    "decoded_frames": 3,
+    "backend": "bytetrack",
+    "config": {
+      "road_confidence": 0.35,
+      "helmet_confidence": 0.45,
+      "no_helmet_confidence": 0.5,
+      "road_image_size": 960,
+      "helmet_image_size": 1920,
+      "nms_iou": 0.5,
+      "max_detections": 1000,
+      "class_confidences": {}
+    }
+  },
+  "repeat": {
+    "decoded_frames": 3,
+    "backend": "bytetrack",
+    "config": {
+      "road_confidence": 0.35,
+      "helmet_confidence": 0.45,
+      "no_helmet_confidence": 0.5,
+      "road_image_size": 960,
+      "helmet_image_size": 1920,
+      "nms_iou": 0.5,
+      "max_detections": 1000,
+      "class_confidences": {}
+    }
+  },
+  "fallback": {
+    "processed_frames": 3,
+    "backend": "box_tracker",
+    "decoded_frames": 3
+  }
+}
