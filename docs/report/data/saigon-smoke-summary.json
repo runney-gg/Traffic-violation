@@ -1,0 +1,184 @@
+{
+  "source": "saigon_traffic.webm",
+  "frames_processed": 3,
+  "video_info": {
+    "input_type": "video",
+    "input_fps": 30.0,
+    "width": 1280,
+    "height": 720,
+    "reported_input_fps": 30.0,
+    "input_fps_estimated": false,
+    "output_fps": 6.0,
+    "reported_frame_count": 1405,
+    "frames_in_range": 15,
+    "frame_step": 5,
+    "output_codec": "VP80",
+    "plate_recognition_enabled": false,
+    "tracking_backend": "bytetrack",
+    "plate_ocr": null,
+    "detection_config": {
+      "road_confidence": 0.35,
+      "helmet_confidence": 0.45,
+      "no_helmet_confidence": 0.5,
+      "road_image_size": 960,
+      "helmet_image_size": 1920,
+      "nms_iou": 0.5,
+      "max_detections": 1000,
+      "class_confidences": {}
+    },
+    "model_paths": {
+      "road": "models/road_objects_yolo11s.pt",
+      "helmet": "models/helmet_yolo11.pt"
+    },
+    "frames_decoded": 15,
+    "decoded_duration_seconds": 0.5,
+    "output_duration_seconds": 0.5,
+    "stop_reason": "max_seconds",
+    "ended_before_reported_frame_count": false
+  },
+  "min_frames_to_count_track": 3,
+  "categories": {
+    "motorcycle": {
+      "detections": 24,
+      "unique_objects": 2,
+      "short_lived_tracks": 17,
+      "inconsistent_tracks": 0,
+      "untracked_detections": 0,
+      "average_confidence": 0.57,
+      "min_confidence": 0.361,
+      "max_confidence": 0.864
+    },
+    "rider": {
+      "detections": 13,
+      "unique_objects": 3,
+      "short_lived_tracks": 4,
+      "inconsistent_tracks": 0,
+      "untracked_detections": 0,
+      "average_confidence": 0.683,
+      "min_confidence": 0.358,
+      "max_confidence": 0.936
+    },
+    "person": {
+      "detections": 1,
+      "unique_objects": 0,
+      "short_lived_tracks": 1,
+      "inconsistent_tracks": 0,
+      "untracked_detections": 0,
+      "average_confidence": 0.486,
+      "min_confidence": 0.486,
+      "max_confidence": 0.486
+    },
+    "vehicle": {
+      "detections": 3,
+      "unique_objects": 1,
+      "short_lived_tracks": 0,
+      "inconsistent_tracks": 0,
+      "untracked_detections": 0,
+      "average_confidence": 0.712,
+      "min_confidence": 0.686,
+      "max_confidence": 0.732
+    },
+    "helmet": {
+      "detections": 9,
+      "unique_objects": 1,
+      "short_lived_tracks": 2,
+      "inconsistent_tracks": 0,
+      "untracked_detections": 4,
+      "average_confidence": 0.607,
+      "min_confidence": 0.452,
+      "max_confidence": 0.788
+    },
+    "no_helmet": {
+      "detections": 0,
+      "unique_objects": 0,
+      "short_lived_tracks": 0,
+      "inconsistent_tracks": 0,
+      "untracked_detections": 0,
+      "average_confidence": null,
+      "min_confidence": null,
+      "max_confidence": null
+    },
+    "helmet_uncertain": {
+      "detections": 0,
+      "unique_objects": 0,
+      "short_lived_tracks": 0,
+      "inconsistent_tracks": 0,
+      "untracked_detections": 0,
+      "average_confidence": null,
+      "min_confidence": null,
+      "max_confidence": null
+    },
+    "plate": {
+      "detections": 0,
+      "unique_objects": 0,
+      "short_lived_tracks": 0,
+      "inconsistent_tracks": 0,
+      "untracked_detections": 0,
+      "average_confidence": null,
+      "min_confidence": null,
+      "max_confidence": null
+    }
+  },
+  "vehicles_total": {
+    "detections": 27,
+    "unique_tracked_objects": 3,
+    "untracked_detections": 0,
+    "short_lived_tracks": 17
+  },
+  "helmet_violations": {
+    "unique_riders_without_helmet": 0,
+    "no_helmet_rider_detections": 0,
+    "short_lived_tracks": 0,
+    "untracked_detections": 0,
+    "inconsistent_tracks": 0,
+    "min_agreement": 0.67,
+    "policy": "At least the minimum distinct frames and agreement share of all head observations must be linked no-helmet observations; all results require review."
+  },
+  "head_assessments": [
+    {
+      "head_track_id": 1,
+      "frames_seen": 3,
+      "helmet_frames": 3,
+      "no_helmet_frames": 0,
+      "ambiguous_frames": 0,
+      "linked_no_helmet_frames": 0,
+      "agreement": 1.0,
+      "status": "consistent_helmet",
+      "candidate_violation": false,
+      "first_frame": 0,
+      "last_frame": 10
+    },
+    {
+      "head_track_id": 2,
+      "frames_seen": 1,
+      "helmet_frames": 1,
+      "no_helmet_frames": 0,
+      "ambiguous_frames": 0,
+      "linked_no_helmet_frames": 0,
+      "agreement": 1.0,
+      "status": "review",
+      "candidate_violation": false,
+      "first_frame": 0,
+      "last_frame": 0
+    },
+    {
+      "head_track_id": 3,
+      "frames_seen": 1,
+      "helmet_frames": 1,
+      "no_helmet_frames": 0,
+      "ambiguous_frames": 0,
+      "linked_no_helmet_frames": 0,
+      "agreement": 1.0,
+      "status": "review",
+      "candidate_violation": false,
+      "first_frame": 0,
+      "last_frame": 0
+    }
+  ],
+  "plate_readings": [],
+  "speed": {
+    "detection_fps": 1.53,
+    "overall_fps": 1.13,
+    "total_seconds": 2.7
+  }
+}
