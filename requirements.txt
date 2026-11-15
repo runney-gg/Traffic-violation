@@ -1,0 +1,19 @@
+# Core computer-vision stack
+ultralytics>=8.3.0,<9   # YOLO models and ByteTrack integration
+opencv-python>=4.9.0    # video reading, drawing boxes, writing video
+numpy>=1.24.0
+
+# ByteTrack native dependency; blocked imports trigger the project box tracker.
+lap>=0.5.12
+
+# Dedicated plate detector and Latin-alphabet OCR (ONNX Runtime CPU backend).
+fast-alpr[onnx]>=0.4.0,<0.5
+open-image-models>=0.6.0,<0.7
+fast-plate-ocr>=1.1.0,<1.2
+
+# India-trained OCR; its model weights are for non-commercial research/education.
+transformers>=4.57,<4.58
+huggingface-hub>=0.34,<1.0
+
+# Web interface
+streamlit>=1.49.0,<2    # dataframe width="stretch" requires 1.49+

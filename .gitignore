@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.venv/
+.venv-*/
+.python/
+node_modules/
+venv/
+
+# Model weights: not ours to redistribute without permission (see models/README.md)
+models/*.pt
+models/plate_detector/
+models/plate_ocr/
+models/indian_ocr/
+
+# Large media: inputs and generated outputs
+input/*
+!input/README.md
+output/*
+!output/README.md
+*.mp4
+*.webm
+*.avi
+*.mov
+
+# Generated reports (preserve deliberately included sample screenshots)
+results/*
+!results/README.md
+!results/sample/
+
+# Hand-labelled test set images (labels may be committed)
+evaluation/test_set/images/
+
+# Ultralytics / Streamlit caches
+runs/
+.streamlit/secrets.toml
+.env
+.env.*
+!.env.example
+*.log
