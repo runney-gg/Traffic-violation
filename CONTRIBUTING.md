@@ -1,8 +1,8 @@
 ﻿# Contributing and preparing a submission
 
 Record only work actually completed. Use real contributor names with their consent; do not
-invent authors, commit history, training runs or evaluation results. This workspace does not
-contain Git metadata. The files alone cannot establish who contributed a change.
+invent authors, commit history, training runs or evaluation results. Git records commits in the
+repository, but the files alone cannot establish who originally contributed a change.
 
 For local development, follow [README.md](README.md) to create the Python environment.
 Keep source changes focused and preserve existing inputs/results. Put verification outputs

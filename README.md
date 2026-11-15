@@ -341,8 +341,9 @@ Keep source, tests, documentation, dependency files and credited useful sample s
 Exclude `.venv*`, `.python`, `node_modules`, caches, secrets, downloaded weights, full videos and
 generated job/verification folders from a source archive. `.gitignore` provides these exclusions;
 it does not apply automatically when manually zipping the whole directory. Existing inputs/results
-are preserved locally. This workspace has no Git metadata, so it cannot substantiate authorship
-through commit history. Record only real contributor names and work in your submission.
+are preserved locally. The Git repository records the commits used to assemble the project;
+the files alone do not establish who originally wrote them. Record only real contributor names
+and work in your submission.
 
 The application code is distributed under [AGPL-3.0](LICENSE). Third-party model weights and media
 retain their own terms; public availability does not by itself grant redistribution permission.
