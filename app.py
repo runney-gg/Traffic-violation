@@ -65,16 +65,18 @@ def show_summary(summary: dict, saved_files: dict) -> None:
     count_key = "unique_objects" if is_video else "detections"
 
     st.subheader("Detection summary")
-    columns = st.columns(6)
-    columns[0].metric("Motorcycles", categories["motorcycle"][count_key])
-    columns[1].metric("Riders", categories["rider"][count_key])
-    columns[2].metric("Helmets", categories["helmet"][count_key])
-    columns[3].metric("No helmet", categories["no_helmet"][count_key])
-    columns[4].metric("Vehicles total", summary["vehicles_total"]["unique_tracked_objects"]
-                      if is_video else summary["vehicles_total"]["detections"])
-    columns[5].metric("No-helmet rider candidates",
-                      violations["unique_riders_without_helmet"] if is_video
-                      else violations["no_helmet_rider_detections"])
+    # Two shorter rows give the labels room to wrap on narrower screens.
+    first_row = st.columns(3)
+    first_row[0].metric("Motorcycles", categories["motorcycle"][count_key])
+    first_row[1].metric("Riders", categories["rider"][count_key])
+    first_row[2].metric("Helmets", categories["helmet"][count_key])
+    second_row = st.columns(3)
+    second_row[0].metric("No helmet", categories["no_helmet"][count_key])
+    second_row[1].metric("Vehicles total", summary["vehicles_total"]["unique_tracked_objects"]
+                         if is_video else summary["vehicles_total"]["detections"])
+    second_row[2].metric("No-helmet rider candidates",
+                         violations["unique_riders_without_helmet"] if is_video
+                         else violations["no_helmet_rider_detections"])
     if is_video:
         st.caption("Video counts are estimates based on stable track IDs; missed detections, "
                    "occlusion and ID changes can cause undercounts or double counts. "
@@ -222,8 +224,12 @@ with st.sidebar:
 uploaded = st.file_uploader(
     "Upload a traffic video" if mode == "Video" else "Upload a traffic image",
     type=VIDEO_TYPES if mode == "Video" else IMAGE_TYPES,
+    help="Maximum upload size: 500 MB. Choose a file or drag it into the upload area.",
 )
 current_settings = run_settings(mode, enable_plates, ocr_choice, detection_config, frame_step, max_seconds)
+
+if uploaded is None:
+    st.info("Choose a file above, review the settings in the sidebar, then start detection.")
 
 if uploaded is not None:
     # A new upload gets a new ID, even if its filename stays the same.
@@ -244,7 +250,7 @@ if uploaded is not None:
         except (ValueError, OSError, cv2.error) as error:
             st.warning(f"Could not preview this file: {error}. Start detection to check whether OpenCV can decode it.")
 
-    if st.button("Start detection", type="primary"):
+    if st.button("Start detection", type="primary", help="Analyze the uploaded file with the current settings."):
         st.session_state.pop("analysis_result", None)
         job_id = uuid4().hex
         try:
@@ -307,3 +313,4 @@ if uploaded is not None:
 st.divider()
 st.caption("University Computer Vision project. Model files: see models/README.md. "
            "Results are for study purposes only and are not legal evidence.")
+
